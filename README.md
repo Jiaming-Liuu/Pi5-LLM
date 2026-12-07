@@ -225,6 +225,10 @@ On the Pi 5 this takes roughly 12 hours wall-clock (the BF16 variants are slow).
 
 Qwen3.5-2B Q4_K_M is the only configuration that simultaneously achieves the best throughput in our set, sub-second TTFT, and the top TruthfulQA score among ≤3 B models, while leaving roughly 5 GB of headroom on the 8 GB Pi for the OS and the agent runtime. It is the model deployed in the agent.
 
+### Long context
+
+The table above uses `n_ctx=2048`. Memory, prefill time and decode speed at larger context sizes (up to `n_ctx=32768`) are in [`docs/long_context_pi5.md`](docs/long_context_pi5.md). The harness, `scripts/eval_longcontext.py`, also logs CPU temperature, arm clock and throttle flags and marks runs that were not thermally clean.
+
 ---
 
 ## End-to-End Agent Evaluation
@@ -263,10 +267,14 @@ Pi5-LLM/
 ├── scripts/
 │   ├── eval_benchmark.py     Accuracy: HellaSwag / MMLU / TruthfulQA
 │   ├── eval_efficiency.py    Latency, RAM, CPU, temperature
+│   ├── eval_longcontext.py   Long-context RAM, prefill, decode, thermal log
 │   └── interactive_chat.py   Plain chat without tools
 ├── results/
 │   ├── benchmarks/       JSON output of eval_benchmark.py
-│   └── efficiency/       JSON output of eval_efficiency.py
+│   ├── efficiency/       JSON output of eval_efficiency.py
+│   └── longcontext/      JSON output of eval_longcontext.py
+├── docs/
+│   └── long_context_pi5.md   Long-context measurements on the Pi 5
 ├── models/               Place GGUF model files here (gitignored)
 ├── model_download.md     hf download commands for every variant we tested
 ├── requirements.txt

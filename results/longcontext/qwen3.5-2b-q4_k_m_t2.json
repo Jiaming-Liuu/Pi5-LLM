@@ -1,0 +1,63 @@
+{
+  "model": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+  "model_family": "qwen",
+  "timestamp": "2026-12-07T14:36:17.860298",
+  "n_threads": 2,
+  "max_tokens": 64,
+  "start_temp_c": 58,
+  "max_temp_c": 75.0,
+  "environment": {
+    "model_file": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+    "model_size_bytes": 1396198496,
+    "model_sha256": "57a1085840f497d764a7fc5d346922dbde961efb54cc792ea81d694fd846a1d8",
+    "llama_cpp_python": "0.3.38",
+    "python": "3.13.5",
+    "kernel": "6.12.47+rpt-rpi-2712",
+    "cpu_governor": "ondemand",
+    "arm_max_clock_mhz": 2400.0,
+    "ram_total_mb": 8063,
+    "swap_total_mb": 2048
+  },
+  "memory": [
+    {
+      "n_ctx": 8192,
+      "load_time_s": 3.91,
+      "rss_after_load_mb": 2771.3,
+      "rss_after_first_request_mb": 2778.2
+    }
+  ],
+  "runs": [
+    {
+      "n_ctx": 8192,
+      "depth_tokens": 0,
+      "prompt_tokens": 1,
+      "ttft_s": 0.149,
+      "prefill_toks_per_s": 6.7,
+      "decode_toks_per_s": 7.63,
+      "tokens_generated": 64,
+      "rss_peak_mb": 2781.3,
+      "start_temp_reached": true,
+      "cooldown_wait_s": 0.0,
+      "cpu_temp_before_c": 55.6,
+      "max_temp_c": 65.0,
+      "min_clock_mhz": 2400.0,
+      "max_clock_mhz": 2400.0,
+      "throttled_hex_before": "0xe0000",
+      "throttled_hex_after": "0xe0000",
+      "throttled_now_seen": false,
+      "thermal_clean": true
+    }
+  ],
+  "skipped_runs": [
+    {
+      "n_ctx": 8192,
+      "depth_tokens": 1024,
+      "reason": "CPU temp reached 75 C during prefill with the fan at full speed; run aborted and not retried"
+    },
+    {
+      "n_ctx": 8192,
+      "depth_tokens": 4096,
+      "reason": "CPU temp reached 75 C during prefill with the fan at full speed; run aborted and not retried"
+    }
+  ]
+}
